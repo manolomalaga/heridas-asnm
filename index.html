@@ -25,8 +25,8 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:#8ea3c6;font-size:
 .no{border-top-color:#8a95a8;opacity:.85}.no .why{color:#ffb3a1}
 .pre{color:#ffd9a8;font-size:.92rem;margin-top:6px}
 button.reset{background:none;border:0;color:var(--o);cursor:pointer;font:inherit;text-decoration:underline}
-</style></head><body>
-<header><small>Salud Norte de Málaga</small><h1>Heridas ASNM</h1><p>Registro de heridas y catálogo de productos 2026, Área Sanitaria Norte de Málaga</p><div class="bar"></div>
+.nb{display:flex;align-items:center;gap:14px;background:var(--o);color:#0b1f3f;border-radius:12px;padding:12px 18px;margin:14px 0 4px;text-decoration:none;font-weight:700}.nb span{font-weight:400;font-size:.92rem}.nb:hover{filter:brightness(1.08)}.gobar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;background:var(--o);color:#0b1f3f;border:0;border-radius:999px;padding:14px 18px;font:inherit;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer}.gobar.on{display:block}</style></head><body>
+<header><small>Salud Norte de Málaga</small><h1>Heridas ASNM</h1><p>Registro de heridas y catálogo de productos 2026, Área Sanitaria Norte de Málaga</p><div class="bar"></div><a class="nb" href="https://notebooklm.google.com/notebook/ffbb9e86-34e0-4621-a55b-b8a245429317" target="_blank" rel="noopener">Consultar el cuaderno «Heridas ASNM» (NotebookLM)<span>Pregunta sobre el módulo y el catálogo. Solo lectura; requiere una cuenta de Google.</span></a>
 <nav><a href="#video">Vídeo</a><a href="#modulo">Módulo de heridas</a><a href="#catalogo">Catálogo</a><a href="#duracion">Tiempo de uso</a><a href="#precauciones">Precauciones</a><a href="#elegir">Elegir producto</a></nav></header>
 <main>
 <h2 id="video">Vídeo resumen (8 min)</h2>
@@ -34,12 +34,12 @@ button.reset{background:none;border:0;color:var(--o);cursor:pointer;font:inherit
 <script>const P=["13-parte0.mp4","14-parte1.mp4","15-parte2.mp4","16-parte3.mp4"];let i=0;const v=document.getElementById("v");v.src=P[0];v.addEventListener("ended",()=>{if(i<P.length-1){i++;v.src=P[i];v.play();}else{i=0;v.src=P[0];}});</script>
 <div class="note">Resumen de dos documentos: la formación del módulo de heridas y el catálogo de productos de la Comisión de Heridas del AGSNM 2026. La referencia es siempre el documento original y el criterio de los profesionales de referencia en heridas.</div>
 <h2 id="elegir">Elegir producto según el catálogo</h2>
-<div class="warn"><b>Ayuda basada solo en el Catálogo de productos sanitarios para el abordaje de heridas, AGSNM Comisión Heridas 2026.</b> No añade criterio clínico propio ni sustituye la valoración de la herida. Manda siempre el criterio del profesional y de la Comisión de Heridas. Los productos que se muestran son los que el catálogo indica para lo que marques; revisa siempre sus precauciones. <b>Las etiquetas de nivel de exudado (bajo / moderado / alto) asignadas a cada producto están pendientes de validar por la enfermera de práctica avanzada en heridas.</b></div>
+<div class="warn"><b>Ayuda basada solo en el Catálogo de productos sanitarios para el abordaje de heridas, AGSNM Comisión Heridas 2026.</b> No añade criterio clínico propio ni sustituye la valoración de la herida. Manda siempre el criterio del profesional y de la Comisión de Heridas. Los productos que se muestran son los que el catálogo indica para lo que marques; revisa siempre sus precauciones. <b>Las etiquetas de nivel de exudado (bajo / moderado / alto) de cada producto están en revisión por el equipo.</b></div>
 <h3 style="color:#fff;margin:26px 0 6px">1. ¿Qué situación recoge la herida?</h3><p>Marca una o varias (el catálogo las nombra así).</p>
 <div class="chips" id="sit"></div>
-<h3 style="color:#fff;margin:26px 0 6px">2. Nivel de exudado</h3><p style="margin:0 0 10px;color:#ffd9a8;font-size:.92rem">Las etiquetas de exudado de cada producto (marcadas con ⚠) están pendientes de validar por la enfermera referente de heridas (EPA).</p><div class="chips" id="exu"></div>
+<h3 style="color:#fff;margin:26px 0 6px">2. Nivel de exudado</h3><p style="margin:0 0 10px;color:#ffd9a8;font-size:.92rem">Elige el exudado de la herida y verás qué recoge el catálogo para ese nivel. Las etiquetas de exudado están en revisión por el equipo.</p><div class="chips" id="exu"></div>
 <p><button class="reset" onclick="reset()">Borrar selección</button></p>
-<h3 id="rt" style="color:#fff;margin:26px 0 6px">Resultado</h3><div id="res"></div>
+<h3 id="rt" style="color:#fff;margin:26px 0 6px">Resultado</h3><div id="res"></div><button class="gobar" id="gobar" type="button">Ver resultado ↓</button>
 <h2 id="modulo">Módulo de heridas</h2>
 <div class="card"><ul>
 <li>Registro oficial del SAS. Registrar es un deber profesional y un derecho del paciente, y garantiza la continuidad asistencial entre hospital y atención primaria.</li>
@@ -126,7 +126,7 @@ const PROD=[
 PROD.forEach(p=>{p.s=p.s.filter(x=>x!="infeccion_no");if(p.n.startsWith("Aquacel Extra"))p.s=["cubrir"];});
 const sel={s:new Set(),e:null};
 function chips(id,obj,single){const el=document.getElementById(id);el.innerHTML="";for(const k in obj){const b=document.createElement("button");b.className="chip";b.textContent=obj[k];b.setAttribute("aria-pressed",single?sel.e===k:sel.s.has(k));b.onclick=()=>{if(single){sel.e=sel.e===k?null:k}else{sel.s.has(k)?sel.s.delete(k):sel.s.add(k)}render();};el.appendChild(b);}}
-function card(p,no,why){return `<div class="card ${no?'no':''}"><h3>${p.n}</h3><div class="b">${p.b||""}</div><div>${p.d}</div>${p.t?`<span class="tag">⏱ ${p.t}</span>`:""}${(p.e||[]).map(e=>`<span class="tag">exudado ${e} ⚠</span>`).join("")}${(p.p||"").includes("Se puede cortar")?'<span class="tag">✂ Se puede cortar</span>':""}${(p.p||"").replace("Se puede cortar.","").trim()?`<div class="pre">⚠ Precauciones del catálogo: ${p.p.replace("Se puede cortar.","").trim()}</div>`:""}${why?`<div class="why">${why}</div>`:""}</div>`}
+function card(p,no,why){return `<div class="card ${no?'no':''}"><h3>${p.n}</h3><div class="b">${p.b||""}</div><div>${p.d}</div>${p.t?`<span class="tag">⏱ ${p.t}</span>`:""}${(p.e||[]).map(e=>`<span class="tag">exudado ${e}</span>`).join("")}${(p.p||"").includes("Se puede cortar")?'<span class="tag">✂ Se puede cortar</span>':""}${(p.p||"").replace("Se puede cortar.","").trim()?`<div class="pre">⚠ Precauciones del catálogo: ${p.p.replace("Se puede cortar.","").trim()}</div>`:""}${why?`<div class="why">${why}</div>`:""}</div>`}
 function render(){chips("sit",SIT,false);chips("exu",EXU,true);const R=document.getElementById("res");
 if(!sel.s.size&&!sel.e){R.innerHTML="<p>Marca una situación o un nivel de exudado para ver qué productos recoge el catálogo.</p>";return}
 const ok=[],no=[];
@@ -134,10 +134,20 @@ PROD.forEach(p=>{const sm=!sel.s.size||p.s.some(x=>sel.s.has(x));if(!sm)return;
  if(sel.e){if(p.x&&p.x.includes(sel.e)){no.push([p,"El catálogo dice: no usar en heridas secas o con bajo exudado."]);return}
   if(p.e&&!p.e.includes(sel.e)){no.push([p,"El catálogo lo indica para exudado "+p.e.join(" / ")+"."]);return}}
  ok.push(p)});
-let h=`<p><b>${ok.length}</b> producto(s) del catálogo coinciden.</p>`+ok.map(p=>card(p)).join("");
-if(no.length)h+=`<h2>Recogidos para esa situación pero no para ese exudado</h2>`+no.map(([p,w])=>card(p,true,w)).join("");
+let h="";
+if(sel.e){const esp=ok.filter(p=>p.e&&p.e.includes(sel.e)),gen=ok.filter(p=>!p.e);
+ h+=`<h3 style="color:#fff;margin:22px 0 6px">Exudado ${EXU[sel.e].toLowerCase()}: el catálogo indica (${esp.length})</h3>`+(esp.length?esp.map(p=>card(p)).join(""):"<p>Ningún producto de esta selección tiene ese nivel indicado en el catálogo.</p>");
+ if(gen.length)h+=`<h3 style="color:#fff;margin:22px 0 6px">Sin nivel de exudado indicado en el catálogo (${gen.length})</h3><p style="color:#a9bbd8;margin:0">El catálogo no limita estos productos por exudado.</p>`+gen.map(p=>card(p)).join("");
+}else{h+=`<p><b>${ok.length}</b> producto(s) del catálogo coinciden.</p>`+ok.map(p=>card(p)).join("")}
+if(no.length)h+=`<h3 style="color:#fff;margin:26px 0 6px">Recogidos para esa situación pero no para ese exudado</h3>`+no.map(([p,w])=>card(p,true,w)).join("");
 R.innerHTML=h+`<div class="warn"><b>Recuerda:</b> ayuda basada en el catálogo AGSNM 2026. Manda el criterio profesional y de la Comisión de Heridas.</div>`}
 function reset(){sel.s.clear();sel.e=null;render()}
 const q=new URLSearchParams(location.hash.slice(1));(q.get("s")||"").split(",").filter(Boolean).forEach(x=>sel.s.add(x));sel.e=q.get("e");
 render();
+
+(function(){const bar=document.getElementById("gobar"),rt=document.getElementById("rt");let vis=false;
+const upd=()=>{const has=sel.s.size||sel.e;const n=document.querySelectorAll("#res .card:not(.no)").length;bar.textContent=has?"Ver "+n+" producto(s) ↓":"";bar.classList.toggle("on",!!has&&!vis)};
+bar.onclick=()=>{rt.scrollIntoView({behavior:"smooth",block:"start"})};
+if("IntersectionObserver" in window){new IntersectionObserver(e=>{vis=e[0].isIntersecting;upd()},{threshold:0,rootMargin:"0px 0px -35% 0px"}).observe(rt)}
+const _r=render;render=function(){_r();upd()};render();})();
 </script></body></html>
