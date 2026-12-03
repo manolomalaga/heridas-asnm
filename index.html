@@ -74,7 +74,7 @@ button.reset{background:none;border:0;color:var(--o);cursor:pointer;font:inherit
 const SIT={limpiar:"Limpiar o antisepsia",necrosis:"Necrosis o esfacelos (desbridar)",infeccion:"Infección, biofilm o mal olor",estancada:"Herida estancada en fase inflamatoria",perilesional:"Proteger la piel perilesional",interfase:"Evitar adherencia a la herida",derma:"Dermatoporosis o radiodermitis",presion:"Prevención de presión o cizalla (sacro, talón)",venosa:"Lesión venosa (compresión)",cubrir:"Cubrir o fijar",humectar:"Humectar o cicatrizar"};
 const EXU={bajo:"Bajo o poco exudativa",moderado:"Moderado",alto:"Alto"};
 // s: situaciones, e: niveles de exudado indicados (null si el catálogo no lo dice), x: niveles en que el catálogo dice NO usarlo
-const P=[
+const PROD=[
 {n:"Prontosan",b:"solución 350 ml",s:["limpiar"],e:null,d:"Solución para la limpieza y descontaminación de heridas con polihexanida y undecilglicol."},
 {n:"Suero fisiológico",b:"SF Braun 250 ml",s:["limpiar"],e:null,d:"Limpieza de heridas."},
 {n:"Povidona yodada y Betadine gel",b:"Curadona 500 ml · Betadine gel 30 g",s:["limpiar"],e:null,d:"Antiséptico con povidona yodada. El gel: acción antiséptica para el tratamiento de heridas y cortes superficiales."},
@@ -123,14 +123,14 @@ const P=[
 {n:"Ácido hialurónico humectante y cicatrizante",b:"RYM 25 g",s:["humectar"],e:null,d:"Humectante. Indicado para las irritaciones y lesiones."}
 ];
 // marcar el hidrofibra sin infección como 'cubrir' (sin etiqueta propia)
-P.forEach(p=>{p.s=p.s.filter(x=>x!="infeccion_no");if(p.n.startsWith("Aquacel Extra"))p.s=["cubrir"];});
+PROD.forEach(p=>{p.s=p.s.filter(x=>x!="infeccion_no");if(p.n.startsWith("Aquacel Extra"))p.s=["cubrir"];});
 const sel={s:new Set(),e:null};
 function chips(id,obj,single){const el=document.getElementById(id);el.innerHTML="";for(const k in obj){const b=document.createElement("button");b.className="chip";b.textContent=obj[k];b.setAttribute("aria-pressed",single?sel.e===k:sel.s.has(k));b.onclick=()=>{if(single){sel.e=sel.e===k?null:k}else{sel.s.has(k)?sel.s.delete(k):sel.s.add(k)}render();};el.appendChild(b);}}
 function card(p,no,why){return `<div class="card ${no?'no':''}"><h3>${p.n}</h3><div class="b">${p.b||""}</div><div>${p.d}</div>${p.t?`<span class="tag">⏱ ${p.t}</span>`:""}${(p.e||[]).map(e=>`<span class="tag">exudado ${e} ⚠</span>`).join("")}${(p.p||"").includes("Se puede cortar")?'<span class="tag">✂ Se puede cortar</span>':""}${(p.p||"").replace("Se puede cortar.","").trim()?`<div class="pre">⚠ Precauciones del catálogo: ${p.p.replace("Se puede cortar.","").trim()}</div>`:""}${why?`<div class="why">${why}</div>`:""}</div>`}
 function render(){chips("sit",SIT,false);chips("exu",EXU,true);const R=document.getElementById("res");
 if(!sel.s.size&&!sel.e){R.innerHTML="<p>Marca una situación o un nivel de exudado para ver qué productos recoge el catálogo.</p>";return}
 const ok=[],no=[];
-P.forEach(p=>{const sm=!sel.s.size||p.s.some(x=>sel.s.has(x));if(!sm)return;
+PROD.forEach(p=>{const sm=!sel.s.size||p.s.some(x=>sel.s.has(x));if(!sm)return;
  if(sel.e){if(p.x&&p.x.includes(sel.e)){no.push([p,"El catálogo dice: no usar en heridas secas o con bajo exudado."]);return}
   if(p.e&&!p.e.includes(sel.e)){no.push([p,"El catálogo lo indica para exudado "+p.e.join(" / ")+"."]);return}}
  ok.push(p)});
