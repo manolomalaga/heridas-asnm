@@ -15,14 +15,31 @@ nav a{color:var(--o);margin-right:14px;text-decoration:none;font-weight:700}
 .note{background:#102a52;border-radius:10px;padding:12px 16px;color:#c7d5ec;font-size:.95rem}
 footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:#8ea3c6;font-size:.9rem}
 @media(max-width:600px){td:first-child{width:auto}tr{display:block}td{display:block;border:0;padding:2px 0}tr{border-top:1px solid #24427a;padding:8px 0}}
+
+.warn{background:#3a1f0b;border:2px solid var(--o);border-radius:10px;padding:12px 16px;margin:14px 0;color:#ffe6cc}
+.warn b{color:var(--o)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--n2);border:2px solid #2b4d86;color:var(--t);padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit}
+.chip[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#0b1f3f;font-weight:700}
+.tag{display:inline-block;background:#0b1f3f;border-radius:6px;padding:2px 8px;margin:4px 6px 0 0;font-size:.85rem;color:#c7d5ec}
+.no{border-top-color:#8a95a8;opacity:.85}.no .why{color:#ffb3a1}
+.pre{color:#ffd9a8;font-size:.92rem;margin-top:6px}
+button.reset{background:none;border:0;color:var(--o);cursor:pointer;font:inherit;text-decoration:underline}
 </style></head><body>
 <header><small>Salud Norte de Málaga</small><h1>Heridas ASNM</h1><p>Registro de heridas y catálogo de productos 2026, Área Sanitaria Norte de Málaga</p><div class="bar"></div>
-<nav><a href="#video">Vídeo</a><a href="#modulo">Módulo de heridas</a><a href="#catalogo">Catálogo</a><a href="#duracion">Tiempo de uso</a><a href="#precauciones">Precauciones</a></nav></header>
+<nav><a href="#video">Vídeo</a><a href="#modulo">Módulo de heridas</a><a href="#catalogo">Catálogo</a><a href="#duracion">Tiempo de uso</a><a href="#precauciones">Precauciones</a><a href="#elegir">Elegir producto</a></nav></header>
 <main>
 <h2 id="video">Vídeo resumen (8 min)</h2>
 <video id="v" controls preload="metadata" poster="2-poster.jpg" playsinline></video>
 <script>const P=["13-parte0.mp4","14-parte1.mp4","15-parte2.mp4","16-parte3.mp4"];let i=0;const v=document.getElementById("v");v.src=P[0];v.addEventListener("ended",()=>{if(i<P.length-1){i++;v.src=P[i];v.play();}else{i=0;v.src=P[0];}});</script>
 <div class="note">Resumen de dos documentos: la formación del módulo de heridas y el catálogo de productos de la Comisión de Heridas del AGSNM 2026. La referencia es siempre el documento original y el criterio de los profesionales de referencia en heridas.</div>
+<h2 id="elegir">Elegir producto según el catálogo</h2>
+<div class="warn"><b>Ayuda basada solo en el Catálogo de productos sanitarios para el abordaje de heridas, AGSNM Comisión Heridas 2026.</b> No añade criterio clínico propio ni sustituye la valoración de la herida. Manda siempre el criterio del profesional y de la Comisión de Heridas. Los productos que se muestran son los que el catálogo indica para lo que marques; revisa siempre sus precauciones. <b>Las etiquetas de nivel de exudado (bajo / moderado / alto) asignadas a cada producto están pendientes de validar por la enfermera de práctica avanzada en heridas.</b></div>
+<h3 style="color:#fff;margin:26px 0 6px">1. ¿Qué situación recoge la herida?</h3><p>Marca una o varias (el catálogo las nombra así).</p>
+<div class="chips" id="sit"></div>
+<h3 style="color:#fff;margin:26px 0 6px">2. Nivel de exudado</h3><p style="margin:0 0 10px;color:#ffd9a8;font-size:.92rem">Las etiquetas de exudado de cada producto (marcadas con ⚠) están pendientes de validar por la enfermera referente de heridas (EPA).</p><div class="chips" id="exu"></div>
+<p><button class="reset" onclick="reset()">Borrar selección</button></p>
+<h3 id="rt" style="color:#fff;margin:26px 0 6px">Resultado</h3><div id="res"></div>
 <h2 id="modulo">Módulo de heridas</h2>
 <div class="card"><ul>
 <li>Registro oficial del SAS. Registrar es un deber profesional y un derecho del paciente, y garantiza la continuidad asistencial entre hospital y atención primaria.</li>
@@ -53,4 +70,74 @@ footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:#8ea3c6;font-size:
 <div class="card"><ul><li>Hidrofibras, alginatos y Exufiber: no usar en heridas secas o con bajo exudado.</li><li>Algunos no se combinan con hidrogeles ni con pomadas enzimáticas.</li><li>Urgoclean Ag: no usar junto a colagenasa, antibiótico local ni sustancias yodadas.</li><li>Mepitel Lite: no mezclar con cremas, enzimáticos ni hidrogeles.</li></ul></div>
 <h2>Quién elabora el catálogo</h2>
 <p>La Comisión de Heridas del área: enfermeras de atención primaria, referentes de heridas de las unidades de Antequera, Archidona, Mollina y Campillos, coordinadoras de cuidados, la Subdirección de Enfermería, la Unidad de Residencias y la enfermera de práctica avanzada en heridas crónicas complejas.</p>
-</main><footer>Material divulgativo de apoyo, no sustituye a los documentos oficiales. Salud Norte de Málaga.</footer></body></html>
+</main><footer>Material divulgativo de apoyo, no sustituye a los documentos oficiales. Salud Norte de Málaga.</footer><script>
+const SIT={limpiar:"Limpiar o antisepsia",necrosis:"Necrosis o esfacelos (desbridar)",infeccion:"Infección, biofilm o mal olor",estancada:"Herida estancada en fase inflamatoria",perilesional:"Proteger la piel perilesional",interfase:"Evitar adherencia a la herida",derma:"Dermatoporosis o radiodermitis",presion:"Prevención de presión o cizalla (sacro, talón)",venosa:"Lesión venosa (compresión)",cubrir:"Cubrir o fijar",humectar:"Humectar o cicatrizar"};
+const EXU={bajo:"Bajo o poco exudativa",moderado:"Moderado",alto:"Alto"};
+// s: situaciones, e: niveles de exudado indicados (null si el catálogo no lo dice), x: niveles en que el catálogo dice NO usarlo
+const P=[
+{n:"Prontosan",b:"solución 350 ml",s:["limpiar"],e:null,d:"Solución para la limpieza y descontaminación de heridas con polihexanida y undecilglicol."},
+{n:"Suero fisiológico",b:"SF Braun 250 ml",s:["limpiar"],e:null,d:"Limpieza de heridas."},
+{n:"Povidona yodada y Betadine gel",b:"Curadona 500 ml · Betadine gel 30 g",s:["limpiar"],e:null,d:"Antiséptico con povidona yodada. El gel: acción antiséptica para el tratamiento de heridas y cortes superficiales."},
+{n:"Clorhexidina acuosa",b:"Vesismin Health 50 ml",s:["limpiar"],e:null,d:"Antiséptico con clorhexidina para antisepsia general de la piel. Biocida."},
+{n:"Ácido hialurónico con colagenasa",b:"RYM Colagenasa 30 g",s:["necrosis"],e:null,d:"Desbridamiento enzimático. Para tejido desvitalizado."},
+{n:"Intrasite Conformable",b:"hidrogel en malla",s:["necrosis"],e:null,d:"Apósito desbridante para usar en heridas necróticas, esfaceladas."},
+{n:"Varihesive hidrogel",b:"10x15 g",s:["necrosis"],e:["bajo"],d:"Desbridamiento autolítico de necrosis seca o baja humedad."},
+{n:"Curetas nº 3, 5 y 7",b:"",s:["necrosis"],e:null,d:"Desbridamiento cortante."},
+{n:"Cutimed Sorbact",b:"gasa hidrofóbica de captación bacteriana (DACC)",s:["infeccion","necrosis"],e:null,d:"Control de la carga bacteriana y desbridamiento de biofilm en cualquier tipo de herida.",p:"Se puede cortar."},
+{n:"Iodosorb",b:"cadexómero yodado, lámina",s:["infeccion"],e:["moderado","alto"],d:"Indicado para heridas con exudado. Contra biofilm.",t:"Hasta 2-3 días."},
+{n:"Acticoat Flex",b:"malla de plata nanocristalina",s:["infeccion"],e:null,d:"Eficaz en contaminación microbiana. Liberación sostenida de plata.",t:"Hasta 3 días."},
+{n:"Actisorb",b:"plata con carbón activado",s:["infeccion"],e:null,d:"Indicado para reducir la infección en heridas que cursan con mal olor e infección.",t:"Hasta 3 días."},
+{n:"Urgotul Ag",b:"malla de plata",s:["infeccion","interfase"],e:null,d:"En infección de heridas con presencia de tejido desvitalizado tipo esfacelos.",p:"Se puede cortar."},
+{n:"Aquacel Ag Extra",b:"hidrofibra con plata · cinta para heridas cavitadas",s:["infeccion"],e:["moderado"],d:"Control de la carga bacteriana y presencia de biofilm en heridas con exudado moderado. Cinta para heridas cavitadas.",t:"Hasta 7 días. Suele saturar a los 2-3 días.",p:"Se puede cortar."},
+{n:"Exufiber Ag",b:"alcohol de polivinilo con plata",s:["infeccion"],e:["moderado","alto"],x:["bajo"],d:"Altamente absorbente. Control de la carga bacteriana y presencia de biofilm en heridas con exudado moderado.",p:"No usar en heridas secas o con bajo exudado."},
+{n:"Urgoclean Ag",b:"fibras de poliacrilato con plata",s:["infeccion","necrosis"],e:null,d:"En infección con tejido desvitalizado. Combinar con apósitos de espuma.",t:"Hasta 7 días.",p:"No emplear junto a colagenasa, antibiótico local o sustancias yodadas."},
+{n:"Urgostar Plus Border",b:"poliacrilato con oligosacáridos",s:["estancada","necrosis"],e:["bajo","moderado"],d:"Heridas crónicas complejas con tejido esfacelar y exudado de leve a moderado. Control de las metaloproteasas.",t:"De 3-7 días."},
+{n:"Urgostar Plus Pad",b:"fibras de poliacrilato absorbentes",s:["estancada","necrosis"],e:null,d:"Reducen el exceso de metaloproteinasas. Facilitan desbridamiento electrostático.",t:"De 3-7 días."},
+{n:"Urgostar Contact",b:"malla con oligosacáridos",s:["estancada"],e:null,d:"Activación de epitelización en heridas cronificadas. Control de las metaloproteasas (estancamiento en fase inflamatoria).",t:"De 3-7 días."},
+{n:"Amniolina",b:"pomada de óxido de zinc y talco, 50 g",s:["perilesional"],e:null,d:"Protege los bordes y la piel perilesional frente al exudado y frente a la humedad."},
+{n:"Esenta",b:"líquido barrera protector cutáneo, 50 ml",s:["perilesional"],e:null,d:"Protege los bordes de la herida y la piel perilesional frente al exudado y la humedad."},
+{n:"Aquacel Extra y Biatain Fiber",b:"hidrofibra",s:["infeccion_no"],e:["moderado","alto"],x:["bajo"],d:"Heridas sin infección con exudado moderado/alto.",p:"No usar en heridas secas. No combinar con hidrogeles ni pomadas enzimáticas. Se puede cortar."},
+{n:"Biatain Alginato Ag",b:"alginato cálcico con plata",s:["infeccion"],e:["alto"],d:"Apósito de alginato cálcico con Ag, altamente absorbente.",t:"Hasta 7 días.",p:"Se puede cortar."},
+{n:"Cutimed Alginate",b:"alginato cálcico sin plata",s:["cubrir"],e:["alto"],x:["bajo"],d:"Altamente absorbente. Combinar con apósitos de espuma.",p:"No usar en heridas secas o con bajo exudado. No combinar con hidrogeles ni pomadas enzimáticas."},
+{n:"Exufiber",b:"alcohol de polivinilo",s:["cubrir"],e:["alto"],x:["bajo"],d:"Altamente absorbente. Control de la carga bacteriana y presencia de biofilm en heridas con exudado moderado.",p:"No usar en heridas secas o con bajo exudado."},
+{n:"Convamax y Mextra",b:"superabsorbente sin adhesivo",s:["cubrir"],e:["alto"],d:"Apósito multicapa de celulosa y poliacrilato sin adhesivo. Alta capacidad de absorción y retención del exudado.",t:"Hasta 7 días."},
+{n:"Urgofit y Urgotul",b:"malla con tecnología lípido coloide",s:["interfase"],e:null,d:"Malla adaptable, humectante, evita adherencia a la herida.",t:"Entre 7 y 14 días."},
+{n:"Mepitel",b:"malla de silicona",s:["interfase"],e:null,d:"Lámina de contacto de silicona atraumática."},
+{n:"Opsite",b:"transparente adhesivo reforzado",s:["cubrir"],e:null,d:"Película transparente y adhesiva, impermeable al agua y a la humedad."},
+{n:"Nobecutan",b:"plástico en aerosol",s:["cubrir"],e:null,d:"Actúa formando una delgada película adherente, muy elástica y transparente al vapor y a la humedad."},
+{n:"Fixomull transparente",b:"esparadrapo hipoalergénico film",s:["cubrir"],e:null,d:"Rollo de film de poliuretano transparente para uso como apósito secundario."},
+{n:"Varihesive hidrocoloide",b:"10x10 · 15x15 · con espuma",s:["cubrir"],e:["bajo"],d:"Proporciona un ambiente húmedo en heridas con bajo exudado y ayuda a proteger en las etapas finales de cicatrización.",t:"Entre 3 y 7 días."},
+{n:"Biatain Silicona",b:"espuma con bordes de silicona",s:["cubrir"],e:["moderado","alto"],d:"Apósito de espuma suave con superficie troquelada, para heridas con exudado.",t:"Hasta 7 días."},
+{n:"Biatain Sacro",b:"espuma 25x25",s:["presion","cubrir"],e:["moderado"],d:"Para heridas con exudado moderado.",t:"Hasta 7 días."},
+{n:"Biatain Multiforma",b:"espuma con abertura de 3 piezas",s:["cubrir"],e:null,d:"Espuma adaptable con abertura de 3 piezas para una aplicación fácil."},
+{n:"Aquacel Foam Sacro y Mepilex Border Sacrum",b:"espuma con bordes",s:["presion","cubrir"],e:["moderado","alto"],d:"Apósito de espuma suave con superficie troquelada, para heridas con exudado moderado/alto."},
+{n:"Mepilex Border Oval Flex y Mepilex Border Heel",b:"espuma con adhesivo de silicona",s:["cubrir","presion"],e:["bajo"],d:"Apósito hidrocelular con adhesivo de silicona, para heridas poco exudativas."},
+{n:"Biatain Silicone adhesivo sin bordes",b:"espuma 10x10",s:["cubrir"],e:["moderado","alto"],d:"Apósito de espuma absorbente para exudado moderado/alto.",t:"Entre 3 y 7 días."},
+{n:"Mepitel Lite y Mepitel UP",b:"silicona",s:["derma","interfase"],e:["bajo"],d:"Heridas con nivel de exudado bajo. Dermatoporosis. Radiodermitis.",p:"No mezclar con cremas, enzimáticos ni hidrogeles."},
+{n:"Askina Heel",b:"hidrocelular no adhesivo talonera",s:["presion"],e:["bajo","moderado"],d:"Prevención en alto riesgo de presión/cizalla. En categoría I/II (exudado medio/bajo)."},
+{n:"Mepentol",b:"AGHO 100 ml",s:["presion"],e:null,d:"Prevención y protección de úlceras por presión I/II."},
+{n:"Urgo K2 y CPK Compress",b:"kit de terapia compresiva",s:["venosa"],e:null,d:"Vendaje compresivo doble capa para 20 o 40 mmHg.",t:"Hasta 7 días."},
+{n:"Comprilan",b:"vendaje de corta extensibilidad",s:["venosa"],e:null,d:"Vendaje compresivo de corta extensibilidad. Lavable hasta en 6 ocasiones."},
+{n:"Gelostrech",b:"venda adhesiva con gel",s:["venosa"],e:null,d:"Venda de óxido de zinc, para lesiones venosas.",t:"Hasta 7 días."},
+{n:"Fieltro protector 5 mm",b:"30 cm x 1 m",s:["presion"],e:null,d:"Descarga de presión.",t:"Cambio cada 48-72 h."},
+{n:"Ácido hialurónico humectante y cicatrizante",b:"RYM 25 g",s:["humectar"],e:null,d:"Humectante. Indicado para las irritaciones y lesiones."}
+];
+// marcar el hidrofibra sin infección como 'cubrir' (sin etiqueta propia)
+P.forEach(p=>{p.s=p.s.filter(x=>x!="infeccion_no");if(p.n.startsWith("Aquacel Extra"))p.s=["cubrir"];});
+const sel={s:new Set(),e:null};
+function chips(id,obj,single){const el=document.getElementById(id);el.innerHTML="";for(const k in obj){const b=document.createElement("button");b.className="chip";b.textContent=obj[k];b.setAttribute("aria-pressed",single?sel.e===k:sel.s.has(k));b.onclick=()=>{if(single){sel.e=sel.e===k?null:k}else{sel.s.has(k)?sel.s.delete(k):sel.s.add(k)}render();};el.appendChild(b);}}
+function card(p,no,why){return `<div class="card ${no?'no':''}"><h3>${p.n}</h3><div class="b">${p.b||""}</div><div>${p.d}</div>${p.t?`<span class="tag">⏱ ${p.t}</span>`:""}${(p.e||[]).map(e=>`<span class="tag">exudado ${e} ⚠</span>`).join("")}${(p.p||"").includes("Se puede cortar")?'<span class="tag">✂ Se puede cortar</span>':""}${(p.p||"").replace("Se puede cortar.","").trim()?`<div class="pre">⚠ Precauciones del catálogo: ${p.p.replace("Se puede cortar.","").trim()}</div>`:""}${why?`<div class="why">${why}</div>`:""}</div>`}
+function render(){chips("sit",SIT,false);chips("exu",EXU,true);const R=document.getElementById("res");
+if(!sel.s.size&&!sel.e){R.innerHTML="<p>Marca una situación o un nivel de exudado para ver qué productos recoge el catálogo.</p>";return}
+const ok=[],no=[];
+P.forEach(p=>{const sm=!sel.s.size||p.s.some(x=>sel.s.has(x));if(!sm)return;
+ if(sel.e){if(p.x&&p.x.includes(sel.e)){no.push([p,"El catálogo dice: no usar en heridas secas o con bajo exudado."]);return}
+  if(p.e&&!p.e.includes(sel.e)){no.push([p,"El catálogo lo indica para exudado "+p.e.join(" / ")+"."]);return}}
+ ok.push(p)});
+let h=`<p><b>${ok.length}</b> producto(s) del catálogo coinciden.</p>`+ok.map(p=>card(p)).join("");
+if(no.length)h+=`<h2>Recogidos para esa situación pero no para ese exudado</h2>`+no.map(([p,w])=>card(p,true,w)).join("");
+R.innerHTML=h+`<div class="warn"><b>Recuerda:</b> ayuda basada en el catálogo AGSNM 2026. Manda el criterio profesional y de la Comisión de Heridas.</div>`}
+function reset(){sel.s.clear();sel.e=null;render()}
+const q=new URLSearchParams(location.hash.slice(1));(q.get("s")||"").split(",").filter(Boolean).forEach(x=>sel.s.add(x));sel.e=q.get("e");
+render();
+</script></body></html>
