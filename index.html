@@ -1,0 +1,56 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heridas ASNM</title>
+<style>
+:root{--n:#0b1f3f;--n2:#13305c;--o:#f28c28;--t:#e8eef8}
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Segoe UI,Helvetica,Arial,sans-serif;background:var(--n);color:var(--t);line-height:1.55}
+header{padding:28px 20px 8px;max-width:1000px;margin:auto}header small{color:var(--o);font-weight:700}
+h1{margin:6px 0 4px;font-size:2.2rem}h1+p{color:#a9bbd8;margin:0 0 8px}
+.bar{height:4px;width:90px;background:var(--o);border-radius:2px;margin:14px 0}
+main{max-width:1000px;margin:auto;padding:0 20px 60px}
+video{width:100%;border-radius:12px;background:#000;margin:14px 0}
+h2{color:#fff;border-left:5px solid var(--o);padding-left:12px;margin-top:40px}
+.card{background:var(--n2);border-radius:12px;padding:6px 18px 14px;margin:18px 0;border-top:4px solid var(--o)}
+.card h3{margin:12px 0 6px;color:var(--o)}
+table{width:100%;border-collapse:collapse}td{padding:8px 6px;border-top:1px solid #24427a;vertical-align:top}td:first-child{font-weight:700;width:34%}
+nav a{color:var(--o);margin-right:14px;text-decoration:none;font-weight:700}
+.note{background:#102a52;border-radius:10px;padding:12px 16px;color:#c7d5ec;font-size:.95rem}
+footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:#8ea3c6;font-size:.9rem}
+@media(max-width:600px){td:first-child{width:auto}tr{display:block}td{display:block;border:0;padding:2px 0}tr{border-top:1px solid #24427a;padding:8px 0}}
+</style></head><body>
+<header><small>Salud Norte de Málaga</small><h1>Heridas ASNM</h1><p>Registro de heridas y catálogo de productos 2026, Área Sanitaria Norte de Málaga</p><div class="bar"></div>
+<nav><a href="#video">Vídeo</a><a href="#modulo">Módulo de heridas</a><a href="#catalogo">Catálogo</a><a href="#duracion">Tiempo de uso</a><a href="#precauciones">Precauciones</a></nav></header>
+<main>
+<h2 id="video">Vídeo resumen (8 min)</h2>
+<video id="v" controls preload="metadata" poster="2-poster.jpg" playsinline></video>
+<script>const P=["13-parte0.mp4","14-parte1.mp4","15-parte2.mp4","16-parte3.mp4"];let i=0;const v=document.getElementById("v");v.src=P[0];v.addEventListener("ended",()=>{if(i<P.length-1){i++;v.src=P[i];v.play();}else{i=0;v.src=P[0];}});</script>
+<div class="note">Resumen de dos documentos: la formación del módulo de heridas y el catálogo de productos de la Comisión de Heridas del AGSNM 2026. La referencia es siempre el documento original y el criterio de los profesionales de referencia en heridas.</div>
+<h2 id="modulo">Módulo de heridas</h2>
+<div class="card"><ul>
+<li>Registro oficial del SAS. Registrar es un deber profesional y un derecho del paciente, y garantiza la continuidad asistencial entre hospital y atención primaria.</li>
+<li>Se basa en un cuestionario guiado, rápido y de fácil acceso.</li>
+<li><b>Acceso:</b> en la Estación Clínica, icono de Heridas. En la Estación de Cuidados existe el mismo icono, aunque la formación indica que ahora mismo no está disponible. Desde atención primaria: HSD, Atención al usuario, Acceso a heridas.</li>
+<li><b>Informe:</b> completo y más breve que la descripción manual. Se imprime desde el icono de la impresora del módulo; en la historia queda la frase «lesión registrada en módulo heridas». Pendiente: adjuntar fotografías.</li>
+<li>La visualización es la misma desde primaria y desde el hospital, y la lesión se puede modificar, editar o borrar desde ambos.</li>
+<li>La formación recorre el visor, la información, la evolución y el alta, con ejemplos de pie diabético neuropático y úlcera por presión de grado 2.</li></ul></div>
+<h2 id="catalogo">Catálogo de productos 2026</h2>
+<p>Manual operativo de los productos disponibles en el área. Para cada producto indica nombre, código de gestión, marca, forma, precio e indicación. Aquí se resumen las indicaciones; consulta el catálogo original para códigos y precios.</p>
+
+<div class="card"><h3>Limpieza y antisépticos</h3><table><tr><td>Prontosan (350 ml)</td><td>Solución descontaminante para limpiar heridas (polihexanida y undecilglicol)</td></tr><tr><td>Clorhexidina acuosa</td><td>Antiséptico de la piel</td></tr><tr><td>Povidona yodada y Betadine gel (30 g)</td><td>Antiséptico; el gel, para heridas y cortes superficiales</td></tr><tr><td>Suero fisiológico</td><td>Limpieza de heridas</td></tr></table></div>
+<div class="card"><h3>Desbridantes y humectantes</h3><table><tr><td>Ácido hialurónico</td><td>Humectante y cicatrizante</td></tr><tr><td>Hialurónico con colagenasa</td><td>Desbridamiento enzimático del tejido desvitalizado</td></tr><tr><td>Intrasite (hidrogel en malla)</td><td>Heridas necróticas y esfaceladas</td></tr><tr><td>Varihesive hidrogel</td><td>Desbridamiento autolítico de necrosis seca o de baja humedad</td></tr></table></div>
+<div class="card"><h3>Antimicrobianos</h3><table><tr><td>Iodosorb (cadexómero yodado)</td><td>Contra el biofilm. 2-3 días</td></tr><tr><td>Acticoat Flex (plata nanocristalina)</td><td>Liberación sostenida de plata. Hasta 3 días</td></tr><tr><td>Actisorb (plata y carbón activado)</td><td>Heridas con mal olor</td></tr><tr><td>Urgotul Ag (malla de plata)</td><td>Tejido con esfacelos. Se puede cortar</td></tr><tr><td>Cutimed Sorbact</td><td>Capta bacterias y biofilm</td></tr></table></div>
+<div class="card"><h3>Moduladores de proteasa</h3><table><tr><td>Urgostar Plus Border</td><td>Heridas crónicas complejas con esfacelos y exudado leve-moderado. 3-7 días</td></tr><tr><td>Urgostar Plus Pad</td><td>Absorbente; reduce las metaloproteinasas. 3-7 días</td></tr><tr><td>Urgostar Contact (malla)</td><td>Activa la epitelización en heridas estancadas en fase inflamatoria. 3-7 días</td></tr></table></div>
+<div class="card"><h3>Productos barrera</h3><table><tr><td>Amniolina</td><td>Pomada de óxido de zinc y talco</td></tr><tr><td>Esenta</td><td>Líquido barrera protector cutáneo</td></tr></table></div>
+<div class="card"><h3>Apósitos absorbentes</h3><table><tr><td>Aquacel Ag Extra (hidrofibra con plata)</td><td>Biofilm y exudado moderado. Hasta 7 días, suele saturar a los 2-3. Hay cinta para heridas cavitadas</td></tr><tr><td>Aquacel Extra y Biatain Fiber</td><td>Exudado moderado o alto. No en heridas secas; no combinar con hidrogeles ni pomadas enzimáticas</td></tr><tr><td>Alginatos, con o sin plata</td><td>Muy absorbentes; combinar con espuma</td></tr><tr><td>Exufiber y Exufiber Ag</td><td>Alcohol de polivinilo. No en heridas secas o poco exudativas</td></tr><tr><td>Urgoclean Ag</td><td>Poliacrilato con plata, para infección con tejido desvitalizado. No junto a colagenasa, antibiótico local ni yodados. Hasta 7 días</td></tr><tr><td>Convamax y Mextra</td><td>Superabsorbentes sin adhesivo. Hasta 7 días</td></tr></table></div>
+<div class="card"><h3>Apósitos de interfase</h3><table><tr><td>Urgofit y Urgotul</td><td>Mallas con tecnología lípido coloide, evitan la adherencia. 7-14 días</td></tr><tr><td>Mepitel</td><td>Lámina de contacto de silicona atraumática</td></tr></table></div>
+<div class="card"><h3>Poliuretanos</h3><table><tr><td>Opsite</td><td>Película transparente, adhesiva e impermeable al agua</td></tr><tr><td>Nobecutan</td><td>Película en aerosol</td></tr><tr><td>Fixomull transparente</td><td>Film para usar como apósito secundario</td></tr></table></div>
+<div class="card"><h3>Hidrocoloides</h3><table><tr><td>Varihesive hidrocoloide</td><td>Ambiente húmedo en heridas con bajo exudado. 3-7 días</td></tr></table></div>
+<div class="card"><h3>Espumas con bordes</h3><table><tr><td>Biatain Silicona</td><td>Heridas con exudado. Hasta 7 días</td></tr><tr><td>Biatain Sacro y Multiforma</td><td>Zonas difíciles de cubrir</td></tr><tr><td>Aquacel Foam Sacro y Mepilex Border Sacrum</td><td>Exudado moderado o alto</td></tr><tr><td>Mepilex Border Oval Flex y Heel</td><td>Heridas poco exudativas</td></tr></table></div>
+<div class="card"><h3>Espumas sin bordes y otros productos</h3><table><tr><td>Mepitel Lite y Mepitel UP (silicona)</td><td>Poco exudado, dermatoporosis y radiodermitis</td></tr><tr><td>Askina Heel</td><td>Prevención de lesiones en el talón</td></tr><tr><td>Curetas nº 3, 5 y 7</td><td>Desbridamiento cortante</td></tr><tr><td>Mepentol</td><td>Prevención y protección de úlceras por presión de grados 1 y 2</td></tr></table></div>
+<div class="card"><h3>Terapia compresiva</h3><table><tr><td>Urgo K2 y CPK Compress</td><td>Vendajes de doble capa, 20 o 40 mmHg. Hasta 7 días</td></tr><tr><td>Comprilan</td><td>Corta extensibilidad, lavable hasta 6 veces</td></tr><tr><td>Gelostrech</td><td>Venda de óxido de zinc para lesiones venosas</td></tr><tr><td>Fieltro protector</td><td>Descarga la presión. Cambio cada 48-72 h</td></tr></table></div>
+<h2 id="duracion">Cada cuánto se cambia</h2>
+<div class="card"><table>
+<tr><td>Fieltro protector</td><td>48-72 horas</td></tr><tr><td>Iodosorb y Acticoat Flex</td><td>2-3 días</td></tr><tr><td>Urgostar</td><td>3-7 días</td></tr><tr><td>Biatain Silicona y Urgo K2</td><td>hasta 7 días</td></tr><tr><td>Mallas Urgotul</td><td>7-14 días</td></tr></table></div>
+<h2 id="precauciones">Precauciones que recoge el catálogo</h2>
+<div class="card"><ul><li>Hidrofibras, alginatos y Exufiber: no usar en heridas secas o con bajo exudado.</li><li>Algunos no se combinan con hidrogeles ni con pomadas enzimáticas.</li><li>Urgoclean Ag: no usar junto a colagenasa, antibiótico local ni sustancias yodadas.</li><li>Mepitel Lite: no mezclar con cremas, enzimáticos ni hidrogeles.</li></ul></div>
+<h2>Quién elabora el catálogo</h2>
+<p>La Comisión de Heridas del área: enfermeras de atención primaria, referentes de heridas de las unidades de Antequera, Archidona, Mollina y Campillos, coordinadoras de cuidados, la Subdirección de Enfermería, la Unidad de Residencias y la enfermera de práctica avanzada en heridas crónicas complejas.</p>
+</main><footer>Material divulgativo de apoyo, no sustituye a los documentos oficiales. Salud Norte de Málaga.</footer></body></html>
